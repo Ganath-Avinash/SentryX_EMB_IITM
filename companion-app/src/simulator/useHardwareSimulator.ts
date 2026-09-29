@@ -62,7 +62,7 @@ export function useHardwareSimulator() {
   }, []);
 
   const cancelAlert = useCallback(() => {
-    if (systemState === 'CRASH_PENDING') {
+    if (systemState === 'CRASH_PENDING' || systemState === 'SOS_SENT' || systemState === 'CRASH_CONFIRMED') {
       setSystemState('NORMAL');
       setCountdown(null);
       setTelemetry(prev => ({ ...prev, gForce: 1.0, pitch: 0, roll: 0 }));

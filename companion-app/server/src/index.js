@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { connectDB, isConnected } from './db.js';
 import userRoutes from './routes/userRoutes.js';
 import fileRoutes from './routes/fileRoutes.js';
+import incidentRoutes from './routes/incidentRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 // Load environment variables
@@ -34,8 +35,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // Mount modular API routes
-app.use('/api/user', userRoutes);
-app.use('/api/files', fileRoutes);
+app.use('/api/user',      userRoutes);
+app.use('/api/files',     fileRoutes);
+app.use('/api/incidents', incidentRoutes);
 
 // Catch-all 404 & centralized error handling
 app.use(notFoundHandler);

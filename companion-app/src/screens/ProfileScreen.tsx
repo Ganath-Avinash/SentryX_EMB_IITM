@@ -180,9 +180,7 @@ export const ProfileScreen: React.FC = () => {
 
           <div className="settings-divider" />
 
-
           {/* Theme */}
-          <div className="settings-divider" />
           <div className="settings-row">
             <div>
               <div style={{ fontWeight: 600, fontSize: '14px' }}>Appearance</div>

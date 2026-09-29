@@ -1,0 +1,108 @@
+================================================================================
+DATA QUALITY REPORT (ENHANCED FEATURES PIPELINE)
+Project: Two-Wheeler Crash/Fall Detection Using Single Decision Tree
+================================================================================
+
+1. RAW DATASETS & PRESERVATION
+   - Source 1: EMB-Dataset/EMB-Dataset/Dataset-1/Extreme manoeuvres (Copied to data/raw/dataset_1/)
+   - Source 2: EMB-Dataset/EMB-Dataset/Dataset-2/Falls scenarios (Copied to data/raw/dataset_2/)
+   - Status: Raw files preserved unmodified with zero alteration.
+
+2. RECORD CLEANING & REMOVAL STATISTICS
+   - Total Raw Lines in Files: 1,140,388
+   - Total Valid Sensor Records: 1,140,201
+   - Records Removed: 187 lines (184 KML/XML trailing footer lines, 3 redundant empty tabs)
+   - Missing Sensor Values (NaN): 0 (0.00%)
+   - Infinite Values (Inf): 0 (0.00%)
+   - Duplicate Timestamps Removed: 0 (0.00%)
+
+3. SAMPLING RATES & SENSOR UNITS
+   - Dataset 1 Sampling Rate: 1000.0 Hz (exact dt = 0.001 s)
+   - Dataset 2 Sampling Rate: 1000.0 Hz (exact dt = 0.001 s)
+   - Final Processing Sampling Rate: 1000.0 Hz (dt = 0.001 s, no artificial interpolation)
+   - Acceleration Units: m/s² (3-axis: Ax, Ay, Az)
+   - Gyroscope Units: °/s (3-axis: Rx, Ry, Rz)
+   - GPS Modality: Unavailable in source telemetry (omitted, not fabricated)
+
+4. SCENARIO CONTRIBUTION & ORIGINAL LABELS
+   - [dataset_1] Acceleration On Curve                   :  47,935 rows ( 47.94 s)
+   - [dataset_1] Acceleration On Straight Line           : 138,303 rows (138.30 s)
+   - [dataset_1] Fall Like manoeuvre 1                   : 132,478 rows (132.48 s)
+   - [dataset_1] Fall Like manoeuvre 2                   : 148,926 rows (148.93 s)
+   - [dataset_1] Fall Like manoeuvre 3                   : 128,446 rows (128.45 s)
+   - [dataset_1] Harsh breaking On Straight Line         : 111,485 rows (111.48 s)
+   - [dataset_1] Much degraded track                     : 132,094 rows (132.09 s)
+   - [dataset_2] Fall in a curve                         :  78,461 rows ( 78.46 s)
+   - [dataset_2] Fall in the roundabout                  :  66,365 rows ( 66.36 s)
+   - [dataset_2] Fall on a slippery straight road section:  74,045 rows ( 74.05 s)
+   - [dataset_2] Fall with leaning of the motorcycle     :  81,663 rows ( 81.66 s)
+
+5. WINDOW SEGMENTATION & FEATURE EXTRACTION
+   - Window Duration: 2.0 seconds (2000 samples at 1000 Hz)
+   - Overlap: 50% (step = 1000 samples = 1.0 second)
+   - Boundary Rule: Windows strictly constrained within event_id boundaries (zero inter-event leakage)
+   - Total Feature Windows: 1124
+   - Number of Features per Window: 24
+
+6. FINAL FEATURE WINDOW CLASS DISTRIBUTION
+   - NORMAL         :   588 windows ( 52.3%)
+   - CRASH_FALL     :   295 windows ( 26.2%)
+   - POTHOLE        :   131 windows ( 11.7%)
+   - HARD_BRAKING   :   110 windows (  9.8%)
+
+7. EXTRACTED NUMERICAL FEATURES LIST
+    1. peak_acceleration
+    2. min_acceleration
+    3. mean_acceleration
+    4. acceleration_std
+    5. acceleration_range
+    6. sma
+    7. acc_energy
+    8. jerk_max
+    9. jerk_mean
+   10. jerk_std
+   11. peak_gyro
+   12. mean_gyro
+   13. gyro_std
+   14. gyro_energy
+   15. roll_mean
+   16. roll_std
+   17. pitch_mean
+   18. pitch_std
+   19. pre_tilt
+   20. post_event_tilt
+   21. delta_tilt
+   22. post_stillness_ratio
+   23. stillness_duration
+   24. event_duration
+
+8. FEATURE SUMMARY STATISTICS (MEAN ± STD)
+                            mean           std        min           max
+peak_acceleration      11.528385  3.735195e+00   1.384686     25.209087
+min_acceleration        7.774095  2.947199e+00   0.000000     11.108751
+mean_acceleration       9.600313  2.604682e+00   1.195336     14.712152
+acceleration_std        0.656307  7.552687e-01   0.048151      4.472867
+acceleration_range      3.754290  4.285401e+00   0.195137     23.441279
+sma                    10.812696  3.151317e+00   1.660314     19.831279
+acc_energy             99.945001  3.500080e+01   1.443454    236.054054
+jerk_max              872.747264  1.167125e+03  94.001746   8477.000000
+jerk_mean              49.190158  5.554518e+01   5.383423    731.075231
+jerk_std              101.469344  1.101129e+02  16.044528   1577.815152
+peak_gyro              21.918975  2.354755e+01   1.724960    180.573004
+mean_gyro              11.286188  1.270603e+01   0.805471    107.966641
+gyro_std                4.236448  5.536936e+00   0.262239     55.198171
+gyro_energy           337.255534  8.906711e+02   0.729463  12644.866420
+roll_mean               1.727242  9.238713e+00  -0.444468    133.729619
+roll_std                2.385534  1.138716e+01   0.194821    110.338938
+pitch_mean             -3.664703  1.371051e+01 -73.957734     34.157916
+pitch_std               6.266508  8.267249e+00   0.179946     48.131258
+pre_tilt               10.809949  1.246834e+01   0.277271     83.829328
+post_event_tilt        10.851345  1.264784e+01   0.240210     79.515662
+delta_tilt              0.041396  7.664482e+00 -50.417124     50.804547
+post_stillness_ratio    0.627464  4.460103e-01   0.000000      1.000000
+stillness_duration      1.242129  8.350845e-01   0.000000      2.000000
+event_duration          1.999000  3.004692e-15   1.999000      1.999000
+
+================================================================================
+End of Data Quality Report
+================================================================================

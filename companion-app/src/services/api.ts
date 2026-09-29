@@ -191,5 +191,37 @@ export const api = {
     setTimeout(() => {
       document.body.removeChild(a);
     }, 200);
-  }
+  },
+
+  // Log a crash / pothole / braking incident to MongoDB Atlas
+  async logIncident(payload: {
+    userId: string;
+    type?: 'CRASH_FALL' | 'POTHOLE' | 'HARD_BRAKING' | 'TEST';
+    lat?: number | null;
+    lng?: number | null;
+    gForce?: number | null;
+    sosSent?: boolean;
+    cancelled?: boolean;
+    notes?: string;
+  }): Promise<{ ok: boolean } | null> {
+    return request<{ ok: boolean }>('/api/incidents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // Fetch incident history for a user
+  async getIncidents(userId: string): Promise<{ ok: boolean; incidents: unknown[] } | null> {
+    return request<{ ok: boolean; incidents: unknown[] }>(
+      `/api/incidents/${encodeURIComponent(userId)}`
+    );
+  },
+
+  // Delete an incident by its MongoDB _id
+  async deleteIncident(id: string): Promise<{ ok: boolean } | null> {
+    return request<{ ok: boolean }>(`/api/incidents/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  },
 };

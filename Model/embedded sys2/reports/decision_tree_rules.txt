@@ -1,0 +1,33 @@
+DECISION TREE TEXTUAL RULES
+============================================================
+|--- peak_acceleration <= 16.57
+|   |--- pitch_mean <= 0.29
+|   |   |--- sma <= 10.36
+|   |   |   |--- pitch_mean <= -0.71
+|   |   |   |   |--- class: CRASH_FALL
+|   |   |   |--- pitch_mean >  -0.71
+|   |   |   |   |--- class: CRASH_FALL
+|   |   |--- sma >  10.36
+|   |   |   |--- roll_mean <= 0.41
+|   |   |   |   |--- class: CRASH_FALL
+|   |   |   |--- roll_mean >  0.41
+|   |   |   |   |--- class: NORMAL
+|   |--- pitch_mean >  0.29
+|   |   |--- jerk_mean <= 28.65
+|   |   |   |--- mean_acceleration <= 9.97
+|   |   |   |   |--- class: HARD_BRAKING
+|   |   |   |--- mean_acceleration >  9.97
+|   |   |   |   |--- class: NORMAL
+|   |   |--- jerk_mean >  28.65
+|   |   |   |--- pitch_std <= 7.57
+|   |   |   |   |--- class: NORMAL
+|   |   |   |--- pitch_std >  7.57
+|   |   |   |   |--- class: POTHOLE
+|--- peak_acceleration >  16.57
+|   |--- pre_tilt <= 8.38
+|   |   |--- class: CRASH_FALL
+|   |--- pre_tilt >  8.38
+|   |   |--- min_acceleration <= 7.02
+|   |   |   |--- class: POTHOLE
+|   |   |--- min_acceleration >  7.02
+|   |   |   |--- class: NORMAL

@@ -1,0 +1,218 @@
+{
+  "model_type": "sklearn.tree.DecisionTreeClassifier",
+  "model_parameters": {
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 10,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "selected_hyperparameters": {
+    "max_depth": 4,
+    "min_samples_leaf": 3,
+    "min_samples_split": 10,
+    "criterion": "gini",
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "feature_names": [
+    "peak_acceleration",
+    "min_acceleration",
+    "mean_acceleration",
+    "acceleration_std",
+    "acceleration_range",
+    "sma",
+    "acc_energy",
+    "jerk_max",
+    "jerk_mean",
+    "jerk_std",
+    "peak_gyro",
+    "mean_gyro",
+    "gyro_std",
+    "gyro_energy",
+    "roll_mean",
+    "roll_std",
+    "pitch_mean",
+    "pitch_std",
+    "pre_tilt",
+    "post_event_tilt",
+    "delta_tilt",
+    "post_stillness_ratio",
+    "stillness_duration",
+    "event_duration"
+  ],
+  "target_classes": [
+    "CRASH_FALL",
+    "HARD_BRAKING",
+    "NORMAL",
+    "POTHOLE"
+  ],
+  "training_dataset_sources": [
+    "Dataset-1 (Extreme manoeuvres)",
+    "Dataset-2 (Falls scenarios)"
+  ],
+  "preprocessing_version": "1.0.0",
+  "training_date": "2026-09-19 20:44:00",
+  "dataset_size_records": 1124,
+  "split_sizes_windows": {
+    "train": 740,
+    "validation": 227,
+    "test": 157
+  },
+  "test_evaluation_metrics": {
+    "accuracy": 0.6815286624203821,
+    "macro_f1": 0.6231436429024751,
+    "weighted_f1": 0.6530156749611596,
+    "per_class": {
+      "CRASH_FALL": {
+        "precision": 0.7333333333333333,
+        "recall": 0.9041095890410958,
+        "f1-score": 0.8098159509202454,
+        "support": 73.0
+      },
+      "HARD_BRAKING": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 17.0
+      },
+      "NORMAL": {
+        "precision": 0.5121951219512195,
+        "recall": 0.45652173913043476,
+        "f1-score": 0.4827586206896552,
+        "support": 46.0
+      },
+      "POTHOLE": {
+        "precision": 0.3333333333333333,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.2,
+        "support": 21.0
+      },
+      "accuracy": 0.6815286624203821,
+      "macro avg": {
+        "precision": 0.6447154471544716,
+        "recall": 0.6258721177571683,
+        "f1-score": 0.6231436429024751,
+        "support": 157.0
+      },
+      "weighted avg": {
+        "precision": 0.6439127958158563,
+        "recall": 0.6815286624203821,
+        "f1-score": 0.6530156749611596,
+        "support": 157.0
+      }
+    },
+    "crash_fall_safety": {
+      "recall": 0.9041095890410958,
+      "precision": 0.7333333333333333,
+      "false_positive_rate": 0.2857142857142857,
+      "false_negative_rate": 0.0958904109589041
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "peak_acceleration",
+      "importance": 0.32643647264803677
+    },
+    {
+      "feature": "pitch_mean",
+      "importance": 0.1970977504172081
+    },
+    {
+      "feature": "sma",
+      "importance": 0.16840772982541508
+    },
+    {
+      "feature": "jerk_mean",
+      "importance": 0.1147023048346855
+    },
+    {
+      "feature": "roll_mean",
+      "importance": 0.0786074076034658
+    },
+    {
+      "feature": "pitch_std",
+      "importance": 0.05775942575714578
+    },
+    {
+      "feature": "mean_acceleration",
+      "importance": 0.02971568224051152
+    },
+    {
+      "feature": "pre_tilt",
+      "importance": 0.01739763556665946
+    },
+    {
+      "feature": "min_acceleration",
+      "importance": 0.009875591106872063
+    },
+    {
+      "feature": "acc_energy",
+      "importance": 0.0
+    },
+    {
+      "feature": "acceleration_range",
+      "importance": 0.0
+    },
+    {
+      "feature": "acceleration_std",
+      "importance": 0.0
+    },
+    {
+      "feature": "jerk_max",
+      "importance": 0.0
+    },
+    {
+      "feature": "mean_gyro",
+      "importance": 0.0
+    },
+    {
+      "feature": "peak_gyro",
+      "importance": 0.0
+    },
+    {
+      "feature": "jerk_std",
+      "importance": 0.0
+    },
+    {
+      "feature": "roll_std",
+      "importance": 0.0
+    },
+    {
+      "feature": "gyro_energy",
+      "importance": 0.0
+    },
+    {
+      "feature": "gyro_std",
+      "importance": 0.0
+    },
+    {
+      "feature": "post_event_tilt",
+      "importance": 0.0
+    },
+    {
+      "feature": "delta_tilt",
+      "importance": 0.0
+    },
+    {
+      "feature": "post_stillness_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "stillness_duration",
+      "importance": 0.0
+    },
+    {
+      "feature": "event_duration",
+      "importance": 0.0
+    }
+  ]
+}

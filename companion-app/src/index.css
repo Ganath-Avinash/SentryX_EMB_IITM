@@ -1475,3 +1475,18 @@ input[type="date"].form-input {
 .expiry-row .form-input {
   flex: 1;
 }
+
+/* ── AMOLED dark map tile support ───────────────────────── */
+[data-amoled] .leaflet-container,
+[data-amoled] .leaflet-tile-container { filter: brightness(0.9) contrast(1.05); }
+
+/* ── Recharts theme integration ─────────────────────────── */
+.recharts-wrapper .recharts-cartesian-axis-tick-value {
+  fill: var(--text-tertiary);
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+}

@@ -1,0 +1,8 @@
+[
+  "roll_mean",
+  "sma",
+  "mean_acceleration",
+  "post_stillness_ratio",
+  "jerk_mean",
+  "pitch_mean"
+]

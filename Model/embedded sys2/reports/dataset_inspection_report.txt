@@ -1,0 +1,320 @@
+AUTOMATED DATASET INSPECTION REPORT
+Project: Two-Wheeler Crash/Fall Detection Using Decision Tree
+================================================================================
+
+================================================================================
+INSPECTION REPORT FOR Dataset 1 (Extreme Manoeuvres)
+Location: data\raw\dataset_1
+================================================================================
+Discovered 7 CSV files:
+  - Acceleration On Curve\Acceleration On Curve.csv
+  - Acceleration On Straight Line\Acceleration On Straight Line.csv
+  - Fall Like manoeuvre 1\Fall Like manoeuvre 1.csv
+  - Fall Like manoeuvre 2\Fall Like manoeuvre 2.csv
+  - Fall Like manoeuvre 3\Fall Like manoeuvre 3.csv
+  - Harsh breaking On Straight Line\Harsh breaking On Straight Line.csv
+  - Much degraded track\Much degraded track.csv
+
+--- File: Acceleration On Curve\Acceleration On Curve.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 47952
+  * Valid Sensor Rows: 47935
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 47.935s (Duration: 47.93s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-5.99, 9.58] m/s²
+      Ay: [-0.10, 0.34] m/s²
+      Az: [0.00, 14.27] m/s²
+      Rx: [-35.26, 80.31] °/s
+      Ry: [-34.46, 21.15] °/s
+      Rz: [-73.79, 74.85] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Acceleration On Straight Line\Acceleration On Straight Line.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 138320
+  * Valid Sensor Rows: 138303
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 138.303s (Duration: 138.30s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-5.75, 9.24] m/s²
+      Ay: [-0.19, 0.38] m/s²
+      Az: [0.00, 14.61] m/s²
+      Rx: [-66.45, 109.61] °/s
+      Ry: [-25.50, 15.73] °/s
+      Rz: [-55.21, 67.28] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall Like manoeuvre 1\Fall Like manoeuvre 1.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 132495
+  * Valid Sensor Rows: 132478
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 132.478s (Duration: 132.48s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-9.00, 8.05] m/s²
+      Ay: [-0.14, 0.38] m/s²
+      Az: [0.00, 15.81] m/s²
+      Rx: [-57.50, 51.54] °/s
+      Ry: [-26.18, 19.59] °/s
+      Rz: [-34.48, 41.36] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall Like manoeuvre 2\Fall Like manoeuvre 2.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 148943
+  * Valid Sensor Rows: 148926
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 148.926s (Duration: 148.92s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-7.28, 6.90] m/s²
+      Ay: [-0.19, 0.38] m/s²
+      Az: [0.00, 15.04] m/s²
+      Rx: [-41.77, 50.96] °/s
+      Ry: [-29.03, 21.70] °/s
+      Rz: [-32.62, 30.91] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall Like manoeuvre 3\Fall Like manoeuvre 3.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 128463
+  * Valid Sensor Rows: 128446
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 128.446s (Duration: 128.44s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-8.38, 13.05] m/s²
+      Ay: [-0.19, 0.38] m/s²
+      Az: [0.00, 15.71] m/s²
+      Rx: [-54.24, 65.09] °/s
+      Ry: [-29.57, 21.69] °/s
+      Rz: [-36.88, 39.06] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Harsh breaking On Straight Line\Harsh breaking On Straight Line.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 111502
+  * Valid Sensor Rows: 111485
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 111.485s (Duration: 111.48s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-10.16, 9.22] m/s²
+      Ay: [-0.14, 0.38] m/s²
+      Az: [0.00, 13.78] m/s²
+      Rx: [-45.57, 95.54] °/s
+      Ry: [-28.15, 26.30] °/s
+      Rz: [-54.79, 59.66] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Much degraded track\Much degraded track.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 132111
+  * Valid Sensor Rows: 132094
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 132.094s (Duration: 132.09s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-18.30, 19.25] m/s²
+      Ay: [-0.43, 0.75] m/s²
+      Az: [-3.17, 19.27] m/s²
+      Rx: [-31.47, 34.58] °/s
+      Ry: [-74.32, 69.56] °/s
+      Rz: [-56.36, 47.80] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+Total Valid Sensor Rows for Dataset 1 (Extreme Manoeuvres): 839667
+Total Raw Lines for Dataset 1 (Extreme Manoeuvres): 839786
+
+================================================================================
+INSPECTION REPORT FOR Dataset 2 (Falls Scenarios)
+Location: data\raw\dataset_2
+================================================================================
+Discovered 4 CSV files:
+  - Fall in a curve\Fall in a curve.csv
+  - Fall in the roundabout\Fall in the roundabout.csv
+  - Fall on a slippery straight road section\Fall on a slippery straight road section.csv
+  - Fall with leaning of the motorcycle\Fall with leaning of the motorcycle.csv
+
+--- File: Fall in a curve\Fall in a curve.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 78478
+  * Valid Sensor Rows: 78461
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 78.461s (Duration: 78.46s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-8.24, 9.67] m/s²
+      Ay: [-0.19, 0.39] m/s²
+      Az: [-4.22, 15.33] m/s²
+      Rx: [-108.49, 64.56] °/s
+      Ry: [-105.22, 48.00] °/s
+      Rz: [-24.95, 75.37] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall in the roundabout\Fall in the roundabout.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 66382
+  * Valid Sensor Rows: 66365
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 66.365s (Duration: 66.36s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-17.44, 6.15] m/s²
+      Ay: [-0.19, 0.38] m/s²
+      Az: [-11.31, 12.45] m/s²
+      Rx: [-109.61, 55.88] °/s
+      Ry: [-102.00, 9.21] °/s
+      Rz: [-37.99, 88.83] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall on a slippery straight road section\Fall on a slippery straight road section.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 74062
+  * Valid Sensor Rows: 74045
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 74.045s (Duration: 74.04s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-7.09, 5.17] m/s²
+      Ay: [-0.19, 0.39] m/s²
+      Az: [-10.73, 11.78] m/s²
+      Rx: [-109.58, 90.04] °/s
+      Ry: [-108.63, 7.59] °/s
+      Rz: [-53.17, 109.03] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+--- File: Fall with leaning of the motorcycle\Fall with leaning of the motorcycle.csv ---
+  * Detected Format: Tab-delimited text with latin1 encoding
+  * Total Raw Lines in file: 81680
+  * Valid Sensor Rows: 81663
+  * Trailing KML Metadata Lines: 8
+  * Raw Header Columns (7): ['time(s)', 'Ax(m/s²)', 'Ay(m/s²)', 'Az(m/s²)', 'Rx(°/s)', 'Ry.(°/s)', 'Rz(°/s)']
+  * Trailing Empty Columns Removed: 10
+  * Data Types: 7 float64 columns (time, Ax, Ay, Az, Rx, Ry, Rz)
+  * Time Range: 0.001s to 81.663s (Duration: 81.66s)
+  * Sampling Frequency: 1000.0 Hz (Median dt: 0.001000s)
+  * Duplicate Timestamps: 0
+  * Missing Values (NaN): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Infinite Values (Inf): {'time': 0, 'Ax': 0, 'Ay': 0, 'Az': 0, 'Rx': 0, 'Ry': 0, 'Rz': 0}
+  * Sensor Ranges:
+      Ax: [-10.92, 6.32] m/s²
+      Ay: [-0.10, 0.34] m/s²
+      Az: [-14.56, 14.92] m/s²
+      Rx: [-109.58, 82.42] °/s
+      Ry: [-99.28, 52.07] °/s
+      Rz: [-91.70, 56.38] °/s
+  * First 2 Sensor Rows:
+      Row 0: time=0.001, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+      Row 1: time=0.002, Ax=0.000, Ay=0.000, Az=0.000, Rx=0.000, Ry=0.000, Rz=0.000
+
+Total Valid Sensor Rows for Dataset 2 (Falls Scenarios): 300534
+Total Raw Lines for Dataset 2 (Falls Scenarios): 300602
+
+================================================================================
+SCENARIO AND LABEL SUMMARY ACROSS RAW DATASETS
+================================================================================
+Dataset 1 (Extreme Manoeuvres):
+  - Original Label: Acceleration On Curve               | Valid Samples:   47935 ( 47.93s)
+  - Original Label: Acceleration On Straight Line       | Valid Samples:  138303 (138.30s)
+  - Original Label: Fall Like manoeuvre 1               | Valid Samples:  132478 (132.48s)
+  - Original Label: Fall Like manoeuvre 2               | Valid Samples:  148926 (148.92s)
+  - Original Label: Fall Like manoeuvre 3               | Valid Samples:  128446 (128.44s)
+  - Original Label: Harsh breaking On Straight Line     | Valid Samples:  111485 (111.48s)
+  - Original Label: Much degraded track                 | Valid Samples:  132094 (132.09s)
+
+Dataset 2 (Falls Scenarios):
+  - Original Label: Fall in a curve                     | Valid Samples:   78461 ( 78.46s)
+  - Original Label: Fall in the roundabout              | Valid Samples:   66365 ( 66.36s)
+  - Original Label: Fall on a slippery straight road section | Valid Samples:   74045 ( 74.04s)
+  - Original Label: Fall with leaning of the motorcycle | Valid Samples:   81663 ( 81.66s)
+
+SENSOR MODALITY AVAILABILITY:
+  * 3-Axis Accelerometer (Ax, Ay, Az) in m/s²: Available in both datasets
+  * 3-Axis Gyroscope (Rx, Ry, Rz) in °/s:      Available in both datasets
+  * GPS Speed / Latitude / Longitude:         NOT present in raw IMU files (will NOT be fabricated)
+  * Sampling Rate:                            Identical across all files at 1000.0 Hz (dt = 0.001 s)
