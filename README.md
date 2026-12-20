@@ -191,7 +191,7 @@ The intended impact is earlier emergency contact notification, improved location
 |---|---|
 | Project repository | [GitHub – SentryX](https://github.com/Ganath-Avinash/Ride_CTRL_EMB) |
 | Companion application | [Application source code](https://github.com/Ganath-Avinash/Ride_CTRL_EMB/tree/main/companion-app) |
-| Pitch presentation | [Pitch Deck](https://drive.google.com/drive/folders/1nlOv9qL3Ei18FnbWS2NVO5ENhLYEOb_v?usp=drive_link).|
+| Pitch presentation | [Pitch Deck](https://drive.google.com/drive/folders/1nlOv9qL3Ei18FnbWS2NVO5ENhLYEOb_v?usp=drive_link)|
 | Hardware | [Hardware demonstration](https://drive.google.com/file/d/1wURJPI0qZ4e6Y9DdiTDKzI65D_qS5o8v/view?usp=drive_link) |
 | Software | [Software demonstration](https://drive.google.com/file/d/1uMnqGBdRQ9YP53ckR_fNPKR5PEfbhR12/view?usp=drive_link) |
 | Crash in app | [Crash detection in companion app](https://drive.google.com/file/d/1UNbB7WVzPU7fT8mteu2v5KoUwN1dujcK/view?usp=drive_link) |
