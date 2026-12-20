@@ -89,14 +89,14 @@ React, TypeScript and Vite provide the frontend; Firebase provides authenticatio
 ### Clone repository
 
 ```bash
-git clone https://github.com/Ganath-Avinash/Ride_CTRL_EMB.git
-cd Ride_CTRL_EMB
+git clone https://github.com/Ganath-Avinash/SentryX_CTRL_EMB.git
+cd SentryX_CTRL_EMB
 ```
 
 ### Repository structure
 
 ```text
-Ride_CTRL_EMB/
+SentryX_CTRL_EMB/
 ├── EMB-Dataset/           # Raw accelerometer CSV data
 ├── companion-app/         # React + Vite source
 ├── Roadmap_EMB_CAPS.pdf    # Roadmap and hardware guide
@@ -189,7 +189,7 @@ The intended impact is earlier emergency contact notification, improved location
 
 | Resource | Link |
 |---|---|
-| Project repository | [GitHub – SentryX](https://github.com/Ganath-Avinash/Ride_CTRL_EMB) |
+| Project repository | [GitHub – SentryX](https://github.com/Ganath-Avinash/SentryX_CTRL_EMB) |
 | Companion application | [Application source code](https://github.com/Ganath-Avinash/Ride_CTRL_EMB/tree/main/companion-app) |
 | Pitch presentation | [Pitch Deck](https://drive.google.com/drive/folders/1nlOv9qL3Ei18FnbWS2NVO5ENhLYEOb_v?usp=drive_link)|
 | Hardware | [Hardware demonstration](https://drive.google.com/file/d/1wURJPI0qZ4e6Y9DdiTDKzI65D_qS5o8v/view?usp=drive_link) |
