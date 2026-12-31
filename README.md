@@ -157,4 +157,4 @@ Alerts depend on mobile coverage, GPS signal, battery and the box surviving the 
 
 ## Licence
 
-© 2026 Team Obsidian. No open-source licence has been agreed yet.
+[MIT](LICENSE)
