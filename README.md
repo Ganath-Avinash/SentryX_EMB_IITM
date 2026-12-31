@@ -1,78 +1,66 @@
-# SentryX – Intelligent Two-Wheeler Post-Crash Detection and Emergency Response System
+# SentryX: crash detection and emergency alerts for two-wheelers
 
-**IITM – Road Safety Hackathon 2027 | Team Obsidian | Card 02: Proof of Concept (PoC)**
+**A small box on the bike that notices a crash, gives the rider time to cancel, and then sends their location to the people they trust.**
 
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge)
-![Hardware](https://img.shields.io/badge/Hardware-ESP32-blue?style=for-the-badge)
-![ML](https://img.shields.io/badge/ML-TinyML%20%7C%20Edge%20Impulse-green?style=for-the-badge)
-![App](https://img.shields.io/badge/App-React%20%7C%20Vite-blue?style=for-the-badge)
+[![CI](https://github.com/Ganath-Avinash/SentryX_EMB_IITM/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganath-Avinash/SentryX_EMB_IITM/actions/workflows/ci.yml)
+![Hardware](https://img.shields.io/badge/Hardware-ESP32-blue)
+![Model](https://img.shields.io/badge/Model-decision%20tree%20on%20device-green)
+![App](https://img.shields.io/badge/App-React%20%7C%20Capacitor-blue)
 
-## 1. Theme and Problem Definition
+IITM Road Safety Hackathon 2027 · Team Obsidian · Card 02: Proof of Concept
 
-**Theme: Protecting Two-Wheeler Riders and Pedestrians**
+## The problem
 
-In 2024, two-wheeler occupants accounted for 46.2% of road fatalities, pedestrians for 20.6%, and people aged 18–45 for 66.1%, according to the hackathon theme brief.
+In 2024, two-wheeler riders made up 46.2% of road deaths, according to the hackathon's theme brief. After a crash, a hurt or unconscious rider may not be able to call for help or say where they are. Simple shock sensors don't solve this, because potholes and hard braking set them off too.
 
-Following a two-wheeler crash, an injured or unconscious rider may be unable to communicate their location or request emergency assistance. Conventional threshold-based detection can also generate false alerts during pothole impacts and sudden braking. SentryX addresses delayed notification through intelligent crash classification and autonomous emergency messaging.
-
-## 2. Solution Overview
-
-SentryX combines ESP32, TinyML, GPS, GSM, voice assistance and a BLE-connected companion application for two-wheeler commuters, students, delivery riders and fleet operators.
-
-- **Intelligent detection:** MPU6050 six-axis IMU and Edge Impulse TinyML classification.
-- **Voice prompts:** DFPlayer Mini and speaker warn the rider of an impending SOS.
-- **Rider verification:** Physical button or app cancellation within 10, 30 or 60 seconds.
-- **Autonomous SOS:** SIM800L sends GPS coordinates to registered contacts without requiring an active smartphone connection, subject to network availability.
-- **Companion app:** Live telemetry, emergency contacts, vehicle profiles and ride history.
-- **Power efficiency:** ESP32 deep sleep and IMU wake-up interrupts are part of the design.
-
-## 3. How It Works
-
-### Overall workflow
+## How it works
 
 ```mermaid
 flowchart TD
- A[MPU6050 motion sensing] --> B[ESP32 TinyML inference]
- B --> C{Crash detected?}
+ A[MPU6050 motion sensor, 200 Hz] --> B[ESP32: features and decision tree]
+ B --> C{Crash?}
  C -->|No| A
- C -->|Yes| D[Voice alert and SOS countdown]
- D --> E{Rider cancels?}
- E -->|Yes| A
- E -->|No| F[Acquire GPS coordinates]
- F --> G[SIM800L sends emergency SMS]
- G --> H[Registered emergency contacts]
- B <-->|BLE| I[Companion app]
- I --> E
+ C -->|Yes| D[Stillness check]
+ D --> E[Buzzer and countdown: 10, 30 or 60 s]
+ E -->|Button or app: I'm OK| A
+ E -->|No answer| F[GPS location]
+ F --> G[SMS to saved contacts through SIM800L]
+ B <-->|Bluetooth| H[Companion app]
+ H --> E
 ```
 
-### Embedded architecture
+- **Everything needed for an alert runs on the ESP32.** The phone is optional.
+- **Two steps cut false alarms.** After the model says "crash", the firmware checks that the bike has gone still before it starts the countdown.
+- **Contacts and countdown length** are set in the app and stored on the device, so they survive a power cut.
 
-```mermaid
-flowchart LR
- A[MPU6050] -->|I2C| B[ESP32]
- C[Cancel button] -->|GPIO| B
- D[NEO-6M GPS] -->|UART| B
- B --> E[TinyML and emergency state machine]
- E -->|UART| F[SIM800L GSM]
- E -->|UART| G[DFPlayer Mini]
- G --> H[Speaker]
- B <-->|BLE| I[Companion app]
- J[Battery and power management] --> B
- J --> F
-```
+## Results of the crash model
 
-### Machine learning pipeline
+A single decision tree, tested on a fall scenario and rides it had never seen (157 two-second windows):
 
-```mermaid
-flowchart LR
- A[Accelerometer data] --> B[Dataset preparation] --> C[Spectral analysis] --> D[Classifier training] --> E[Evaluation] --> F[Arduino library export] --> G[ESP32 deployment]
-```
+| Measure | Result | Our target |
+|---|---|---|
+| Accuracy | **83.4%** | 90% |
+| Crashes caught (recall) | **78.1%** (57 of 73) | 95% |
+| Crash alerts that were right (precision) | **85.1%** | |
+| Normal riding left alone (specificity) | **88.1%** (74 of 84) | 95% |
 
-Edge Impulse extracts spectral frequencies and energy from time-series data. Neural network or Random Forest classifiers are candidate approaches for distinguishing crash and non-crash events. The final model is intended to run locally on the ESP32.
+**It is not yet good enough for real use:** it missed 16 of 73 crash windows. These numbers are for the model alone, on recorded data. The stillness check and the complete device have not been measured in the same way. Rough roads were handled best (129 of 131 windows ignored, over all the data), and hard cornering worst (10 false alarms in 46).
 
-### Companion application
+Full report: [model evaluation](Model/embedded%20sys2/BINARY_CRASH_DETECTION_MODEL_EVALUATION.md).
 
-React, TypeScript and Vite provide the frontend; Firebase provides authentication and Web Bluetooth enables BLE communication.
+## Status
+
+| Part | State |
+|---|---|
+| Motion sensor, GPS, buzzer, LEDs, cancel button | Working in the firmware, with a separate test sketch |
+| Crash model on the ESP32 | Built in |
+| Bluetooth: live data, contacts, settings | Built in |
+| SMS through SIM800L | Written, but **switched off by default**. Set `SIM800L_ENABLED` to `1` when the module and a SIM card are fitted |
+| Companion app | Working, with a simulator for use without hardware |
+| Full test, from impact to received SMS | Not measured yet |
+| Power saving with deep sleep | Planned |
+
+## Companion app
 
 | Module | Functionality |
 |---|---|
@@ -84,113 +72,71 @@ React, TypeScript and Vite provide the frontend; Firebase provides authenticatio
 | Profile | Ride history, lifetime statistics, SOS timer, sound and theme settings |
 | Simulator | Crash, pothole and braking events |
 
-## 4. Setup and Run
-
-### Clone repository
+## Run it
 
 ```bash
-git clone https://github.com/Ganath-Avinash/SentryX_CTRL_EMB.git
-cd SentryX_CTRL_EMB
+git clone https://github.com/Ganath-Avinash/SentryX_EMB_IITM.git
+cd SentryX_EMB_IITM
 ```
 
-### Repository structure
-
-```text
-SentryX_CTRL_EMB/
-├── EMB-Dataset/           # Raw accelerometer CSV data
-├── companion-app/         # React + Vite source
-├── Roadmap_EMB_CAPS.pdf    # Roadmap and hardware guide
-├── EMBEDDED PHASE 1.pdf    # Phase 1 specifications
-└── README.md
-```
-
-### Hardware setup
-
-Use Arduino IDE with ESP32 board support. Connect MPU6050 over I2C, GPS/GSM/DFPlayer over UART as specified in the hardware guide, the cancellation button over GPIO, and the speaker to the voice module. Assemble the battery and power circuit, validate modules independently, integrate the exported TinyML library and configure BLE. Refer to the repository PDFs for wiring and specifications. Verify the exact SIM800L EVB voltage and peak current requirements; do not connect a bare SIM800L directly to 5 V.
-
-### Application setup
+**App** (Node 22). Web Bluetooth needs Chrome or Edge. Without hardware, use the built-in simulator.
 
 ```bash
 cd companion-app
 npm install
-```
-
-Configure `src/services/firebaseConfig.ts` with your Firebase web application configuration. Enable Google and email/password authentication in Firebase Console.
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in the terminal. Use Chrome or Edge with Web Bluetooth support. The ESP32 should advertise as `SentryX` or `RIDE_CTRL`. Match the service and characteristic UUIDs in `src/services/bleService.ts` to the firmware. The app supports simulated mode when BLE is unavailable.
+Sign-in uses Firebase: put your own project's settings in `src/services/firebaseConfig.ts`.
 
-### TinyML setup
+**App server** (Express and MongoDB)
 
-Import CSV data from `EMB-Dataset/` into Edge Impulse, configure time-series processing and spectral analysis, train and evaluate the classifier, export an Arduino library and integrate it into the firmware. Test inference using controlled sensor inputs.
+```bash
+cd companion-app/server
+npm install
+cp .env.example .env      # then set MONGODB_URI
+npm run dev               # http://localhost:5001
+```
 
-## 5. Data and Components
+To use the server from a phone, enter your computer's Wi-Fi address in the app under Profile → Backend API Server.
 
-| Component | Model / specification | Protocol | Estimated cost |
+**Firmware.** Open `hardware_test/SentryX/SentryX.ino` in the Arduino IDE, choose *ESP32 Dev Module*, and install NimBLE-Arduino, ArduinoJson and TinyGPSPlus. The wiring is listed at the top of the file. Run `hardware_test/hardware_test.ino` first to check each part.
+
+**Model** (Python). The training steps are in [`Model/embedded sys2/README.md`](Model/embedded%20sys2/README.md).
+
+## What is where
+
+```text
+hardware_test/SentryX/   final ESP32 firmware (v4.0) with the model built in
+hardware_test/           an earlier firmware version and the hardware test sketch
+companion-app/           React + Capacitor app (web and Android)
+companion-app/server/    Express + MongoDB server
+Model/embedded sys2/     data cleaning, training, evaluation and the ESP32 export
+EMB-Dataset/             accelerometer recordings
+Roadmap_EMB_CAPS.pdf     roadmap and hardware guide
+```
+
+## Hardware
+
+| Part | Model | Connection | Rough cost |
 |---|---|---|---:|
-| Microcontroller | ESP32 DevKit V1 | USB / BLE | ₹350–500 |
-| IMU | GY-521 MPU6050 | I2C | ₹150–250 |
-| GPS | U-blox NEO-6M | UART | ₹400–650 |
-| GSM | SIM800L EVB | UART | ₹450–750 |
-| Voice and alert | DFPlayer Mini, 3W 8Ω speaker, tactile button | UART / GPIO / audio | ₹100–250 |
-| Power | 18650 Li-ion (3.7 V, 2000 mAh recommended), TP4056, MT3608 | DC | ₹350–600 |
-| Assembly | Enclosure, mounting and wiring | — | ₹250–500 |
-| **Total** | **Single prototype** | | **₹2,050–3,500** |
+| Controller | ESP32 DevKit V1 | USB, Bluetooth | ₹350–500 |
+| Motion sensor | GY-521 (MPU6050) | I2C | ₹150–250 |
+| GPS | NEO-6M | UART | ₹400–650 |
+| Mobile network | SIM800L EVB | UART | ₹450–750 |
+| Alerts | Active buzzer, two LEDs, push button | GPIO | |
+| Power | 18650 cell, TP4056, MT3608 | DC | ₹350–600 |
 
-Costs are indicative estimates, not verified quotations.
+Do not connect a bare SIM800L directly to 5 V. Check your board's voltage and peak current first.
 
-**Dataset:** `EMB-Dataset/` contains raw accelerometer CSV data. Intended scenarios include normal riding, potholes, braking and crash-related motion. Dataset size, sampling rate, class distribution and train/test split remain to be documented.
+## Limits
 
-## 6. Results and Validation
+Alerts depend on mobile coverage, GPS signal, battery and the box surviving the crash. An SMS to a contact does not mean an ambulance is on its way. Test only in controlled conditions, never by risking a rider.
 
-The project README documents hardware specifications, accelerometer datasets, application source code and a hardware simulator. Demonstration links are provided in Section 7. Numerical results should be added from actual test logs.
-
-| Test | Condition | Expected outcome | Status |
-|---|---|---|---|
-| IMU | Controlled motion | Capture acceleration and angular velocity | Individual validation documented |
-| GPS | Outdoor visibility | Obtain coordinates | Individual validation documented |
-| GSM | Active SIM and coverage | Deliver SMS | Individual validation documented |
-| Voice | Emergency trigger | Play audio prompt | Individual validation documented |
-| App simulator | Crash, pothole, braking | Corresponding app behaviour | Simulator available |
-| BLE | Compatible device and browser | Exchange telemetry and settings | Integration validation required |
-| TinyML | Held-out samples | Classify crash/non-crash | Numerical results pending |
-| End-to-end SOS | Controlled impact | Detect and deliver SMS | Numerical validation pending |
-| Power | Active/sleep cycles | Reduced average current | Validation pending |
-
-### Proposed performance targets (not measured results)
-
-| Metric | Target | Measurement |
-|---|---|---|
-| Crash recall | ≥95% | Detected crashes / actual crashes |
-| Accuracy | ≥90% | Correct predictions / test samples |
-| False-positive rate | ≤5% | False crash predictions / non-crash samples |
-| Detection latency | ≤2 seconds | Impact to classification |
-| Cancellation | 10 / 30 / 60 seconds | Countdown timing |
-| SMS success | ≥95% under supported network conditions | Delivered / attempted messages |
-| GPS accuracy | ≤10 m in favourable outdoor conditions | Reported vs known position |
-| Power | Below continuous active operation | Measured average current |
-
-### Road safety impact and limitations
-
-The intended impact is earlier emergency contact notification, improved location availability and fewer unnecessary alerts. GSM coverage, GPS visibility, battery condition, hardware damage, model generalization, browser compatibility and deep-sleep wake-up timing may affect reliability. Notification does not guarantee ambulance dispatch. Use controlled tests without exposing riders to dangerous crashes.
-
-### Development roadmap
-
-1. Hardware assembly and individual validation.
-2. Custom data collection and ML finalization.
-3. Firmware and emergency state machine integration.
-4. BLE and companion application integration.
-5. Field testing and deep sleep optimization.
-
-## 7. Demo and Pitch Links
+## Demo and pitch
 
 | Resource | Link |
 |---|---|
-| Project repository | [GitHub – SentryX](https://github.com/Ganath-Avinash/SentryX_CTRL_EMB) |
-| Companion application | [Application source code](https://github.com/Ganath-Avinash/Ride_CTRL_EMB/tree/main/companion-app) |
 | Pitch presentation | [Pitch Deck](https://drive.google.com/drive/folders/1nlOv9qL3Ei18FnbWS2NVO5ENhLYEOb_v?usp=drive_link)|
 | Hardware | [Hardware demonstration](https://drive.google.com/file/d/1wURJPI0qZ4e6Y9DdiTDKzI65D_qS5o8v/view?usp=drive_link) |
 | Software | [Software demonstration](https://drive.google.com/file/d/1uMnqGBdRQ9YP53ckR_fNPKR5PEfbhR12/view?usp=drive_link) |
@@ -200,11 +146,7 @@ The intended impact is earlier emergency contact notification, improved location
 | Proof after crash | [Post-crash evidence](https://drive.google.com/file/d/166kasVLuzTf6brp4J-9Xc-L3wbCKi2yB/view?usp=drive_link) |
 | SentryX product video | [Watch product video](https://drive.google.com/file/d/1N2SAi7S2cTch2ua8KHvNvLq8K4oclUY2/view?usp=drive_link) |
 
-## 8. Team
-
-### Team Obsidian
-
-**IITM – Road Safety Hackathon 2027**
+## Team Obsidian
 
 | Team member | Responsibility | Individual contribution |
 |---|---|---|
@@ -213,12 +155,6 @@ The intended impact is earlier emergency contact notification, improved location
 | Member 3 – Dhikshitha RG | Application development | React application, Firebase authentication and BLE integration |
 | Member 4 – Shreya R | System integration and validation | Emergency workflow, testing, documentation and deployment |
 
-Update the team table with actual member names and completed contributions before submission.
+## Licence
 
----
-
-## License
-
-MIT License — see the LICENSE file for details.
-
-**SentryX – Intelligent Detection. Autonomous Notification. Safer Journeys.**
+© 2026 Team Obsidian. No open-source licence has been agreed yet.
